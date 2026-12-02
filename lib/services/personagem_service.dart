@@ -42,6 +42,20 @@ class PersonagemService {
   Future<void> atualizarPv(String id, int pv) =>
       _col.doc(id).update({'pvAtual': pv});
 
+  // UPDATE (espaços de magia usados)
+  Future<void> atualizarEspacosUsados(String id, Map<int, int> usados) =>
+      _col.doc(id).update({
+        'espacosMagiaUsados': {
+          for (final e in usados.entries) '${e.key}': e.value,
+        },
+      });
+
+  // UPDATE (descanso longo: restaura PV e zera espaços de magia usados)
+  Future<void> descansoLongo(String id, int pvMax) => _col.doc(id).update({
+        'pvAtual': pvMax,
+        'espacosMagiaUsados': <String, int>{},
+      });
+
   // DELETE
   Future<void> excluir(String id) => _col.doc(id).delete();
 }

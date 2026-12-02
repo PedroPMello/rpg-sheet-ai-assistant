@@ -67,7 +67,6 @@ class RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 243, 243, 243),
       body: Form(
         key: _formKey,
         child: SingleChildScrollView(
@@ -82,7 +81,11 @@ class RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 10),
                 Text(
                   'Crie sua conta para guardar seus personagens.',
-                  style: TextStyle(color: Colors.grey[700], fontSize: 16),
+                  style: TextStyle(
+                    color: Colors.grey[300],
+                    fontSize: 19,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 25),
                 MyTextField(
@@ -128,15 +131,15 @@ class RegisterScreenState extends State<RegisterScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text('Já tem conta? ',
-                        style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                        style: TextStyle(color: Colors.grey[400], fontSize: 16)),
                     GestureDetector(
                       onTap: widget.onTap,
                       child: const Text(
                         'Faça login',
                         style: TextStyle(
-                          color: Color(0xffE01C2F),
+                          color: Color(0xFFEF5350),
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: 16,
                         ),
                       ),
                     ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../services/ai_service.dart';
 import '../services/historico_ia_service.dart';
 
@@ -99,8 +100,15 @@ class _AjudaIaSheetState extends State<AjudaIaSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return SizedBox(
+    final baseTheme = Theme.of(context);
+    final theme = baseTheme.copyWith(
+      textTheme: baseTheme.textTheme.apply(
+        fontFamily: GoogleFonts.roboto().fontFamily,
+      ),
+    );
+    return Theme(
+      data: theme,
+      child: SizedBox(
       height: MediaQuery.of(context).size.height * 0.75,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -152,6 +160,7 @@ class _AjudaIaSheetState extends State<AjudaIaSheet> {
           ],
         ),
       ),
+    ),
     );
   }
 }

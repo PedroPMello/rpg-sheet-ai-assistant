@@ -18,9 +18,9 @@ class SquareTile extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.all(10),
-        backgroundColor: Colors.grey[300],
-        side: BorderSide(color: Colors.white),
+        padding: const EdgeInsets.all(10),
+        backgroundColor: const Color(0xFF242424),
+        side: const BorderSide(color: Color(0xFF424242)),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),

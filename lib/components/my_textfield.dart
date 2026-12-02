@@ -49,18 +49,21 @@ class MyTextFieldState extends State<MyTextField> {
           decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20.0),
-                borderSide: BorderSide(color: Colors.grey.shade400),
+                borderSide: const BorderSide(color: Color(0xFF424242)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20.0),
-                borderSide: BorderSide(color: Colors.grey.shade600),
+                borderSide: BorderSide(
+                  color: Theme.of(context).colorScheme.primary,
+                  width: 2,
+                ),
               ),
               filled: true,
-              fillColor: Colors.grey.shade300,
+              fillColor: const Color(0xFF1E1E1E),
               hintText: widget.hintText,
-              hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 15),
+              hintStyle: const TextStyle(color: Color(0xFF888888), fontSize: 18),
               prefixIcon: Padding(
-                padding: EdgeInsets.all(0.0),
+                padding: const EdgeInsets.all(0.0),
                 child: widget.icon,
               )),
         ),

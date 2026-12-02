@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../models/interacao_ia.dart';
 import '../services/historico_ia_service.dart';
 
@@ -22,7 +23,14 @@ class _HistoricoIaPageState extends State<HistoricoIaPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(
+          fontFamily: GoogleFonts.roboto().fontFamily,
+        ),
+      ),
+      child: Scaffold(
       body: StreamBuilder<List<InteracaoIa>>(
         stream: _stream,
         builder: (context, snapshot) {
@@ -73,6 +81,7 @@ class _HistoricoIaPageState extends State<HistoricoIaPage> {
           );
         },
       ),
+    ),
     );
   }
 }

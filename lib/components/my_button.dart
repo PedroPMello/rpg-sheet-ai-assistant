@@ -33,8 +33,8 @@ class MyButtonState extends State<MyButton> {
             }
           },
           style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.all(18),
-            backgroundColor: Colors.teal,
+            padding: const EdgeInsets.all(14),
+            backgroundColor: Theme.of(context).colorScheme.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
@@ -44,7 +44,7 @@ class MyButtonState extends State<MyButton> {
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 15,
+              fontSize: 20,
             ),
           ),
         ),

@@ -85,7 +85,7 @@ class LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 243, 243, 243),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       resizeToAvoidBottomInset: true,
       body: Form(
         key: _formKey,
@@ -103,7 +103,7 @@ class LoginScreenState extends State<LoginScreen> {
                 Text(
                   'Olá, efetue o login para continuar. ',
                   style: TextStyle(
-                    color: Colors.grey[700],
+                    color: Colors.grey[300],
                     fontSize: 16,
                   ),
                 ),
@@ -143,20 +143,20 @@ class LoginScreenState extends State<LoginScreen> {
                       Expanded(
                         child: Divider(
                           thickness: 0.5,
-                          color: Colors.grey.shade400,
+                          color: Colors.grey.shade700,
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left: 8, right: 8),
                         child: Text(
                           'OU',
-                          style: TextStyle(color: Colors.grey.shade600),
+                          style: TextStyle(color: Colors.grey.shade400, fontSize: 16),
                         ),
                       ),
                       Expanded(
                         child: Divider(
                           thickness: 0.5,
-                          color: Colors.grey.shade400,
+                          color: Colors.grey.shade700,
                         ),
                       ),
                     ],
@@ -184,14 +184,14 @@ class LoginScreenState extends State<LoginScreen> {
                   children: [
                     Text(
                       'Novo por aqui? ',
-                      style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                      style: TextStyle(color: Colors.grey[400], fontSize: 16),
                     ),
                     GestureDetector(
                       onTap: widget.onTap,
                       child: Text(
                         'Registre-se',
                         style: TextStyle(
-                            color: Color(0xffE01C2F),
+                            color: Color(0xFFEF5350),
                             fontWeight: FontWeight.bold,
                             fontSize: 12),
                       ),

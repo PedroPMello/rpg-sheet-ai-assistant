@@ -7,6 +7,13 @@ class ItemApi {
   const ItemApi({required this.index, required this.nome});
 }
 
+class MagiaApi {
+  final String index;
+  final String nome;
+  final int nivel;
+  const MagiaApi({required this.index, required this.nome, required this.nivel});
+}
+
 /// Consulta a API pública de D&D 5e (https://www.dnd5eapi.co).
 class DndApiService {
   static const String _api = 'https://www.dnd5eapi.co/api/2014';
@@ -17,6 +24,28 @@ class DndApiService {
     return [
       for (final i in json['results'] as List)
         ItemApi(index: i['index'] as String, nome: i['name'] as String),
+    ];
+  }
+
+  /// Lista subclasses de uma classe: ex.: listarSubclasses('fighter').
+  Future<List<ItemApi>> listarSubclasses(String classIndex) async {
+    final json = await _get('$_api/classes/$classIndex/subclasses');
+    return [
+      for (final i in json['results'] as List)
+        ItemApi(index: i['index'] as String, nome: i['name'] as String),
+    ];
+  }
+
+  /// Lista as magias disponíveis para uma classe: ex.: listarMagiasClasse('wizard').
+  Future<List<MagiaApi>> listarMagiasClasse(String classIndex) async {
+    final json = await _get('$_api/classes/$classIndex/spells');
+    return [
+      for (final i in json['results'] as List)
+        MagiaApi(
+          index: i['index'] as String,
+          nome: i['name'] as String,
+          nivel: (i['level'] ?? 0) as int,
+        ),
     ];
   }
 

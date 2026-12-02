@@ -14,7 +14,7 @@ class MenuOptions extends StatefulWidget {
 }
 
 class MenuOptionState extends State<MenuOptions> {
-  static const Color verdeEscuro = Color(0xFF1F5D50);
+  static const Color vermelhoEscuro = Color(0xFF8E0000);
   final UserService _userService = UserService();
   late final Future<UserModel?> _user = _userService.getUser();
   final PageController pc = PageController();
@@ -63,7 +63,7 @@ class MenuOptionState extends State<MenuOptions> {
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.horizontal(right: Radius.circular(20)),
             gradient: LinearGradient(
-              colors: [Color(0xFF173E35), Color(0xFF2E7D6B), Color(0xFF6C8C7D)],
+              colors: [Color(0xFF141414), Color(0xFF8E0000), Color(0xFFB71C1C)],
               stops: [0.0, 0.55, 1.0],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -146,7 +146,7 @@ class MenuOptionState extends State<MenuOptions> {
     required VoidCallback onTap,
     bool selecionado = false,
   }) {
-    final Color corConteudo = selecionado ? verdeEscuro : Colors.white;
+    final Color corConteudo = selecionado ? vermelhoEscuro : Colors.white;
     final Color corFundo =
         selecionado ? Colors.white : Colors.white.withValues(alpha: 0.08);
 

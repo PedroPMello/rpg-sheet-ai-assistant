@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'screens/auth.dart';
 import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -34,134 +35,138 @@ class MyApp extends StatelessWidget{
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return   MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: AuthScreen(),
       theme: ThemeData(
         useMaterial3: true,
+        fontFamily: GoogleFonts.pixelifySans().fontFamily,
 
-        // Fonte padrão
-        fontFamily: 'Roboto',
-
-        // Paleta principal
+        // Paleta principal (Vermelho D&D + Tema Escuro)
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF2E7D6B),
-          brightness: Brightness.light,
-          primary: const Color(0xFF2E7D6B),
-          secondary: const Color(0xFF6C8C7D),
-          surface: const Color(0xFFF7F9F8),
-          error: const Color(0xFFBA1A1A),
+          seedColor: const Color(0xFFC62828),
+          brightness: Brightness.dark,
+          primary: const Color(0xFFC62828),
+          onPrimary: Colors.white,
+          secondary: const Color(0xFF424242),
+          onSecondary: Colors.white,
+          surface: const Color(0xFF1E1E1E),
+          onSurface: const Color(0xFFF5F5F5),
+          error: const Color(0xFFEF5350),
         ),
 
-        // Fundo das telas
-        scaffoldBackgroundColor: const Color(0xFFF4F7F5),
+        // Fundo escuro das telas
+        scaffoldBackgroundColor: const Color(0xFF121212),
+
+        // Cards e diálogos escuros
+        cardTheme: const CardThemeData(
+          color: Color(0xFF1E1E1E),
+          elevation: 2,
+        ),
+        dialogTheme: const DialogThemeData(
+          backgroundColor: Color(0xFF1E1E1E),
+        ),
 
         // Barra superior
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF1F5D50),
+        appBarTheme: AppBarTheme(
+          backgroundColor: const Color(0xFF0A0A0A),
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: true,
-          titleTextStyle: TextStyle(
-            fontSize: 21,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
+          titleTextStyle: GoogleFonts.pressStart2p(
+            fontSize: 16,
+            fontWeight: FontWeight.w400,
+            letterSpacing: 0.6,
             color: Colors.white,
           ),
-          iconTheme: IconThemeData(
+          iconTheme: const IconThemeData(
             color: Colors.white,
             size: 24,
           ),
         ),
 
-        // Textos
+        // Textos (fonte pixelada mais grossa e maior)
         textTheme: const TextTheme(
           displayLarge: TextStyle(
-            fontSize: 40,
+            fontSize: 44,
             fontWeight: FontWeight.w700,
-            height: 1.1,
-            color: Color(0xFF173E35),
+            height: 1.15,
+            color: Color(0xFFF5F5F5),
           ),
-
           headlineLarge: TextStyle(
-            fontSize: 32,
+            fontSize: 36,
             fontWeight: FontWeight.w700,
             height: 1.2,
-            color: Color(0xFF173E35),
+            color: Color(0xFFF5F5F5),
           ),
-
           headlineMedium: TextStyle(
-            fontSize: 26,
+            fontSize: 30,
             fontWeight: FontWeight.w700,
             height: 1.2,
-            color: Color(0xFF173E35),
+            color: Color(0xFFF5F5F5),
           ),
-
           titleLarge: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF245B4F),
+            fontSize: 25,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFFEF5350),
           ),
-
           titleMedium: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF2F544C),
+            fontSize: 21,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFFE0E0E0),
           ),
-
           bodyLarge: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-            height: 1.5,
-            color: Color(0xFF28332F),
+            fontSize: 20,
+            fontWeight: FontWeight.w500,
+            height: 1.4,
+            color: Color(0xFFEEEEEE),
           ),
-
           bodyMedium: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            height: 1.45,
-            color: Color(0xFF48534F),
+            fontSize: 18,
+            fontWeight: FontWeight.w500,
+            height: 1.35,
+            color: Color(0xFFBDBDBD),
           ),
-
           labelLarge: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.4,
           ),
         ),
 
-        // Campos de formulário
+        // Campos de formulário escuros
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: Colors.white,
+          fillColor: const Color(0xFF1E1E1E),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 15,
           ),
           labelStyle: const TextStyle(
-            color: Color(0xFF4F655E),
-            fontSize: 15,
+            color: Color(0xFFD0D0D0),
+            fontSize: 19,
+            fontWeight: FontWeight.w600,
           ),
           hintStyle: const TextStyle(
-            color: Color(0xFF8A9893),
-            fontSize: 14,
+            color: Color(0xFF888888),
+            fontSize: 18,
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: const BorderSide(
-              color: Color(0xFFD1DDD8),
+              color: Color(0xFF424242),
             ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: const BorderSide(
-              color: Color(0xFFD1DDD8),
+              color: Color(0xFF424242),
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: const BorderSide(
-              color: Color(0xFF2E7D6B),
+              color: Color(0xFFC62828),
               width: 2,
             ),
           ),
@@ -170,7 +175,7 @@ class MyApp extends StatelessWidget{
         // Botões principais
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF2E7D6B),
+            backgroundColor: const Color(0xFFC62828),
             foregroundColor: Colors.white,
             minimumSize: const Size(0, 50),
             padding: const EdgeInsets.symmetric(
@@ -178,9 +183,9 @@ class MyApp extends StatelessWidget{
               vertical: 14,
             ),
             elevation: 0,
-            textStyle: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+            textStyle: GoogleFonts.pixelifySans(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
@@ -191,10 +196,10 @@ class MyApp extends StatelessWidget{
         // Botões com contorno
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF2E7D6B),
+            foregroundColor: const Color(0xFFEF5350),
             minimumSize: const Size(0, 50),
             side: const BorderSide(
-              color: Color(0xFF2E7D6B),
+              color: Color(0xFFC62828),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
@@ -204,14 +209,14 @@ class MyApp extends StatelessWidget{
 
         // Botões flutuantes
         floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: Color(0xFF2E7D6B),
+          backgroundColor: Color(0xFFC62828),
           foregroundColor: Colors.white,
           elevation: 3,
         ),
 
         // Divisores
         dividerTheme: const DividerThemeData(
-          color: Color(0xFFDCE5E1),
+          color: Color(0xFF333333),
           thickness: 1,
           space: 24,
         ),

@@ -12,7 +12,20 @@
           "package_name": "com.example.fichasrpg"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "723336233447-b11dfiphg1dsep8asfa7vpar9cqumsk9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fichasrpg",
+            "certificate_hash": "c88baa7b87d742187e5dced03bb8bb424af41034"
+          }
+        },
+        {
+          "client_id": "723336233447-t3jlbbl92gngibennsonk0f0icf930lj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDiT0ixIm65q74WbAmqNUFvnGv96Q0a4dI"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "723336233447-t3jlbbl92gngibennsonk0f0icf930lj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

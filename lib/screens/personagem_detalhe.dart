@@ -5,7 +5,7 @@ import '../models/personagem.dart';
 import '../services/personagem_service.dart';
 import 'personagem_form.dart';
 
-/// Ficha completa (READ) com edição, exclusão e PV rápidos.
+/// Ficha completa (READ) com edição, exclusão, PV e espaços de magia rápidos.
 class PersonagemDetalhePage extends StatefulWidget {
   final String id;
   const PersonagemDetalhePage({super.key, required this.id});
@@ -44,6 +44,29 @@ class _PersonagemDetalhePageState extends State<PersonagemDetalhePage> {
       await _service.atualizarPv(p.id!, valor);
     } catch (e) {
       _aviso('Erro ao atualizar PV: $e');
+    }
+  }
+
+  Future<void> _descansoLongo(Personagem p) async {
+    try {
+      await _service.descansoLongo(p.id!, p.pvMax);
+      _aviso('Descanso longo concluído: PV e espaços de magia restaurados!');
+    } catch (e) {
+      _aviso('Erro no descanso longo: $e');
+    }
+  }
+
+  Future<void> _atualizarEspaco(Personagem p, int circulo, int usado) async {
+    final novo = Map<int, int>.from(p.espacosMagiaUsados);
+    if (usado <= 0) {
+      novo.remove(circulo);
+    } else {
+      novo[circulo] = usado;
+    }
+    try {
+      await _service.atualizarEspacosUsados(p.id!, novo);
+    } catch (e) {
+      _aviso('Erro ao atualizar espaços de magia: $e');
     }
   }
 
@@ -98,168 +121,316 @@ class _PersonagemDetalhePageState extends State<PersonagemDetalhePage> {
 
   Widget _ficha(Personagem p) {
     final theme = Theme.of(context);
+    final temMagias = p.conjurador ||
+        p.magias.isNotEmpty ||
+        p.espacosMagiaMax.isNotEmpty;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(p.nome),
-        actions: [
-          IconButton(
-            tooltip: 'Editar',
-            icon: const Icon(Icons.edit),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => PersonagemFormPage(personagem: p)),
-            ),
+    final appBar = AppBar(
+      title: Text(p.nome),
+      actions: [
+        IconButton(
+          tooltip: 'Editar',
+          icon: const Icon(Icons.edit),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => PersonagemFormPage(personagem: p)),
           ),
-          IconButton(
-            tooltip: 'Excluir',
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () => _excluir(p),
-          ),
-        ],
+        ),
+        IconButton(
+          tooltip: 'Excluir',
+          icon: const Icon(Icons.delete_outline),
+          onPressed: () => _excluir(p),
+        ),
+      ],
+      bottom: temMagias
+          ? const TabBar(
+              tabs: [
+                Tab(text: 'Ficha'),
+                Tab(text: 'Magias'),
+              ],
+            )
+          : null,
+    );
+
+    final corpoFicha = _abaFicha(p, theme);
+
+    if (!temMagias) {
+      return Scaffold(
+        appBar: appBar,
+        body: corpoFicha,
+      );
+    }
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: appBar,
+        body: TabBarView(
+          children: [
+            corpoFicha,
+            _abaMagias(p, theme),
+          ],
+        ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            '${p.raca} ${p.classe} • Nível ${p.nivel}',
-            style: theme.textTheme.titleLarge,
-          ),
-          if (p.antecedente.isNotEmpty || p.alinhamento.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                [p.antecedente, p.alinhamento].where((s) => s.isNotEmpty).join(' • '),
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-          const SizedBox(height: 16),
+    );
+  }
 
-          // Pontos de vida
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Text('Pontos de vida', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text('${p.pvAtual} / ${p.pvMax}', style: theme.textTheme.headlineMedium),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: p.pvMax == 0
-                        ? 0
-                        : (p.pvAtual / p.pvMax).clamp(0.0, 1.0).toDouble(),
-                    minHeight: 8,
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton.filledTonal(
-                        icon: const Icon(Icons.remove),
-                        onPressed: p.pvAtual > 0 ? () => _pv(p, p.pvAtual - 1) : null,
-                      ),
-                      const SizedBox(width: 12),
-                      IconButton.filledTonal(
-                        icon: const Icon(Icons.add),
-                        onPressed: p.pvAtual < p.pvMax ? () => _pv(p, p.pvAtual + 1) : null,
-                      ),
-                      const SizedBox(width: 12),
-                      TextButton.icon(
-                        icon: const Icon(Icons.hotel),
-                        label: const Text('Descanso longo'),
-                        onPressed: p.pvAtual < p.pvMax ? () => _pv(p, p.pvMax) : null,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+  Widget _abaFicha(Personagem p, ThemeData theme) {
+    final sub = p.subclasse.isEmpty ? '' : ' (${p.subclasse})';
+    final podeDescansar =
+        p.pvAtual < p.pvMax || p.espacosMagiaUsados.isNotEmpty;
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          '${p.raca} ${p.classe}$sub • Nível ${p.nivel}',
+          style: theme.textTheme.titleLarge,
+        ),
+        if (p.antecedente.isNotEmpty || p.alinhamento.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              [p.antecedente, p.alinhamento].where((s) => s.isNotEmpty).join(' • '),
+              style: theme.textTheme.bodyMedium,
             ),
           ),
+        const SizedBox(height: 16),
 
-          // CA, deslocamento, proficiência
-          Row(
-            children: [
-              _estatistica('CA', '${p.ca}'),
-              _estatistica('Desloc.', '${p.deslocamento} ft'),
-              _estatistica('Prof.', DndRegras.formatarMod(p.bonusProficiencia)),
-            ],
+        // Pontos de vida
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text('Pontos de vida', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 4),
+                Text('${p.pvAtual} / ${p.pvMax}', style: theme.textTheme.headlineMedium),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  value: p.pvMax == 0
+                      ? 0
+                      : (p.pvAtual / p.pvMax).clamp(0.0, 1.0).toDouble(),
+                  minHeight: 8,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    IconButton.filledTonal(
+                      icon: const Icon(Icons.remove),
+                      onPressed: p.pvAtual > 0 ? () => _pv(p, p.pvAtual - 1) : null,
+                    ),
+                    const SizedBox(width: 12),
+                    IconButton.filledTonal(
+                      icon: const Icon(Icons.add),
+                      onPressed: p.pvAtual < p.pvMax ? () => _pv(p, p.pvAtual + 1) : null,
+                    ),
+                    const SizedBox(width: 12),
+                    TextButton.icon(
+                      icon: const Icon(Icons.hotel),
+                      label: const Text('Descanso longo'),
+                      onPressed: podeDescansar ? () => _descansoLongo(p) : null,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 8),
+        ),
 
-          // Atributos
-          Text('Atributos', style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final k in DndRegras.chavesAtributos)
-                SizedBox(
-                  width: 100,
-                  child: Card(
-                    margin: EdgeInsets.zero,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Column(
-                        children: [
-                          Text(DndRegras.siglas[k]!, style: theme.textTheme.labelLarge),
-                          Text(
-                            DndRegras.formatarMod(p.mod(k)),
-                            style: theme.textTheme.headlineMedium,
-                          ),
-                          Text('${p.atributos[k]}'),
-                        ],
-                      ),
+        // CA, deslocamento, proficiência
+        Row(
+          children: [
+            _estatistica('CA', '${p.ca}'),
+            _estatistica('Desloc.', '${p.deslocamento} ft'),
+            _estatistica('Prof.', DndRegras.formatarMod(p.bonusProficiencia)),
+          ],
+        ),
+        const SizedBox(height: 8),
+
+        // Atributos
+        Text('Atributos', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final k in DndRegras.chavesAtributos)
+              SizedBox(
+                width: 100,
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Column(
+                      children: [
+                        Text(DndRegras.siglas[k]!, style: theme.textTheme.labelLarge),
+                        Text(
+                          DndRegras.formatarMod(p.mod(k)),
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        Text('${p.atributos[k]}'),
+                      ],
                     ),
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 16),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
 
-          // Perícias
-          Text('Perícias proficientes', style: theme.textTheme.titleMedium),
-          if (p.pericias.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('Nenhuma selecionada.'),
-            )
-          else
-            for (final nome in p.pericias)
-              ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                title: Text('$nome (${DndRegras.siglas[DndRegras.pericias[nome]] ?? "?"})'),
-                trailing: Text(
-                  DndRegras.formatarMod(
-                    p.mod(DndRegras.pericias[nome] ?? 'for') + p.bonusProficiencia,
-                  ),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+        // Perícias
+        Text('Perícias proficientes', style: theme.textTheme.titleMedium),
+        if (p.pericias.isEmpty)
+          const Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Text('Nenhuma selecionada.'),
+          )
+        else
+          for (final nome in p.pericias)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              title: Text('$nome (${DndRegras.siglas[DndRegras.pericias[nome]] ?? "?"})'),
+              trailing: Text(
+                DndRegras.formatarMod(
+                  p.mod(DndRegras.pericias[nome] ?? 'for') + p.bonusProficiencia,
+                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+
+        if (p.talentos.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Talentos e Características', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(p.talentos),
+        ],
+        if (p.equipamento.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Equipamento', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(p.equipamento),
+        ],
+        if (p.historia.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('História', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(p.historia),
+        ],
+
+        const SizedBox(height: 24),
+        FilledButton.tonalIcon(
+          icon: const Icon(Icons.auto_awesome),
+          label: const Text('Revisar ficha com a IA'),
+          onPressed: () => _revisarComIa(p),
+        ),
+      ],
+    );
+  }
+
+  Widget _abaMagias(Personagem p, ThemeData theme) {
+    final limites = DndRegras.calcularLimitesMagias(
+      classe: p.classe,
+      subclasse: p.subclasse,
+      nivel: p.nivel,
+      atributos: p.atributos,
+    );
+    final modConj = p.mod(limites.atributo);
+    final cd = 8 + p.bonusProficiencia + modConj;
+    final bAtk = p.bonusProficiencia + modConj;
+
+    final circulos = p.espacosMagiaMax.keys.toList()..sort();
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(
+          children: [
+            _estatistica('Atributo', DndRegras.siglas[limites.atributo] ?? 'CAR'),
+            _estatistica('CD Magia', '$cd'),
+            _estatistica('Ataque', DndRegras.formatarMod(bAtk)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: Text('Espaços de Magia', style: theme.textTheme.titleMedium),
+            ),
+            if (p.espacosMagiaUsados.isNotEmpty)
+              TextButton.icon(
+                icon: const Icon(Icons.hotel),
+                label: const Text('Restaurar'),
+                onPressed: () => _descansoLongo(p),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (circulos.isEmpty)
+          const Text('Nenhum espaço de magia configurado para este nível.')
+        else
+          for (final c in circulos)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '$cº Círculo',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      '${(p.espacosMagiaMax[c]! - (p.espacosMagiaUsados[c] ?? 0)).clamp(0, p.espacosMagiaMax[c]!)} / ${p.espacosMagiaMax[c]}',
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: 'Gastar espaço',
+                      icon: const Icon(Icons.remove_circle_outline),
+                      onPressed: (p.espacosMagiaUsados[c] ?? 0) < p.espacosMagiaMax[c]!
+                          ? () => _atualizarEspaco(
+                                p,
+                                c,
+                                (p.espacosMagiaUsados[c] ?? 0) + 1,
+                              )
+                          : null,
+                    ),
+                    IconButton(
+                      tooltip: 'Recuperar espaço',
+                      icon: const Icon(Icons.add_circle_outline),
+                      onPressed: (p.espacosMagiaUsados[c] ?? 0) > 0
+                          ? () => _atualizarEspaco(
+                                p,
+                                c,
+                                (p.espacosMagiaUsados[c] ?? 0) - 1,
+                              )
+                          : null,
+                    ),
+                  ],
                 ),
               ),
-
-          if (p.equipamento.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text('Equipamento', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(p.equipamento),
-          ],
-          if (p.historia.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text('História', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(p.historia),
-          ],
-
-          const SizedBox(height: 24),
-          FilledButton.tonalIcon(
-            icon: const Icon(Icons.auto_awesome),
-            label: const Text('Revisar ficha com a IA'),
-            onPressed: () => _revisarComIa(p),
-          ),
-        ],
-      ),
+            ),
+        const SizedBox(height: 20),
+        Text(
+          'Magias (${p.magias.length})',
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        if (p.magias.isEmpty)
+          const Text('Nenhuma magia selecionada. Toque em editar para adicionar.')
+        else
+          for (final m in p.magias)
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.auto_fix_high),
+                title: Text(m),
+              ),
+            ),
+      ],
     );
   }
 
