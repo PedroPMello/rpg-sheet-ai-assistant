@@ -214,19 +214,20 @@ class _PersonagemDetalhePageState extends State<PersonagemDetalhePage> {
                   minHeight: 8,
                 ),
                 const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 4,
                   children: [
                     IconButton.filledTonal(
                       icon: const Icon(Icons.remove),
                       onPressed: p.pvAtual > 0 ? () => _pv(p, p.pvAtual - 1) : null,
                     ),
-                    const SizedBox(width: 12),
                     IconButton.filledTonal(
                       icon: const Icon(Icons.add),
                       onPressed: p.pvAtual < p.pvMax ? () => _pv(p, p.pvAtual + 1) : null,
                     ),
-                    const SizedBox(width: 12),
                     TextButton.icon(
                       icon: const Icon(Icons.hotel),
                       label: const Text('Descanso longo'),
