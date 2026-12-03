@@ -255,26 +255,24 @@ class _IaPageState extends State<IaPage>
 
   Widget _buildBarraSessao(ThemeData theme) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 8,
-        runSpacing: 4,
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             'Chat ativo (${_mensagens.length} ${_mensagens.length == 1 ? "mensagem" : "mensagens"})',
             style: theme.textTheme.bodySmall,
           ),
+          const SizedBox(height: 6),
           Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               TextButton.icon(
                 icon: const Icon(Icons.delete_sweep_outlined, size: 18),
                 label: const Text('Descartar'),
                 onPressed: _limparSemSalvar,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 8),
               FilledButton.tonalIcon(
                 icon: const Icon(Icons.save_outlined, size: 18),
                 label: const Text('Encerrar e salvar'),
