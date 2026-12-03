@@ -2,7 +2,6 @@ import 'package:firebase_ai/firebase_ai.dart';
 import '../core/ai_config.dart';
 
 //Camada que conversa com o Firebase AI Logic.
-//A interface nunca chama o SDK diretamente, só este serviço.
 class AiService {
   AiService() {
     final ai = FirebaseAI.googleAI();

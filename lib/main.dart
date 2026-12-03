@@ -85,7 +85,7 @@ class MyApp extends StatelessWidget{
           ),
         ),
 
-        // Textos (fonte pixelada mais grossa e maior)
+        // Textos
         textTheme: const TextTheme(
           displayLarge: TextStyle(
             fontSize: 44,
@@ -134,7 +134,7 @@ class MyApp extends StatelessWidget{
           ),
         ),
 
-        // Campos de formulário escuros
+        // Campos de formulário
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFF1E1E1E),

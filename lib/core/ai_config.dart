@@ -23,5 +23,5 @@ class AiConfig {
   ///Chave do site reCAPTCHA v3 (só usada no Flutter Web)
   ///Crie em https://www.google.com/recaptcha/admin e registre no
   ///Firebase Console > App Check > Apps > (app web)
-  static const String recaptchaSiteKey = 'COLOQUE_SUA_CHAVE_RECAPTCHA_AQUI';
+  static const String recaptchaSiteKey = '6LfI1DsuAAAAAMLycxaa7Y7DucQdqgzMHwjvc41r';
 }

@@ -256,24 +256,31 @@ class _IaPageState extends State<IaPage>
   Widget _buildBarraSessao(ThemeData theme) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-      child: Row(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        runSpacing: 4,
         children: [
-          Expanded(
-            child: Text(
-              'Chat ativo (${_mensagens.length} ${_mensagens.length == 1 ? "mensagem" : "mensagens"})',
-              style: theme.textTheme.bodySmall,
-            ),
+          Text(
+            'Chat ativo (${_mensagens.length} ${_mensagens.length == 1 ? "mensagem" : "mensagens"})',
+            style: theme.textTheme.bodySmall,
           ),
-          TextButton.icon(
-            icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-            label: const Text('Descartar'),
-            onPressed: _limparSemSalvar,
-          ),
-          const SizedBox(width: 4),
-          FilledButton.tonalIcon(
-            icon: const Icon(Icons.save_outlined, size: 18),
-            label: const Text('Encerrar e salvar'),
-            onPressed: _encerrarESalvar,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextButton.icon(
+                icon: const Icon(Icons.delete_sweep_outlined, size: 18),
+                label: const Text('Descartar'),
+                onPressed: _limparSemSalvar,
+              ),
+              const SizedBox(width: 4),
+              FilledButton.tonalIcon(
+                icon: const Icon(Icons.save_outlined, size: 18),
+                label: const Text('Encerrar e salvar'),
+                onPressed: _encerrarESalvar,
+              ),
+            ],
           ),
         ],
       ),
